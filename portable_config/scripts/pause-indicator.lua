@@ -2,7 +2,7 @@
     pause-indicator.lua - a "Paused" card in the top right corner
 
     Descended from CogentRedTester's version, which printed the "⏸" character in
-    the corner. This draws the Moonlight toast's card instead (surface-1, hairline,
+    the corner. This draws the Moonlight toast's card instead (surface-2, hairline,
     an icon square tinted 15 % with the accent, a bold title), so a pause reads as
     part of the same interface as every other message.
 
@@ -22,8 +22,8 @@ end
 local C = {}
 for name, rgb in pairs({
     text = "EEEEFA", -- on-surface
-    card = "141726", -- surface-1
-    hairline = "242839", -- border over surface-1
+    card = "1C2033", -- surface-2
+    hairline = "2B3045", -- border over surface-2
     accent = "7386D0", -- primary
 }) do
     C[name] = bgr(rgb)
@@ -56,7 +56,7 @@ local function draw()
     -- Moonlight sizes are px at 1080 lines, scaled to the monitor, as the toast does.
     local s = (mp.get_property_number("display-height") or dim.h) / 1080
     local k = s * SCALE
-    local pad, box, gap, fs = round(14 * k), round(36 * k), round(12 * k), round(18 * k)
+    local pad, box, gap, fs = round(14 * k), round(36 * k), round(12 * k), round(13 * s)
     -- the OSD face is monospace, so a character count sizes the card
     local cw, ch = round(pad + box + gap + #TITLE * fs * 0.6 + pad), round(box + 2 * pad)
     -- below uosc's top bar while it shows, as the toast does; the patched bar publishes its bottom edge
@@ -72,7 +72,7 @@ local function draw()
         string.format("{\\an7\\pos(%d,%d)\\bord0\\shad0\\4a&HFF&\\1c&H%s&\\1a&HD9&\\p1}%s{\\p0}",
             x + pad, y + pad, C.accent, rrect_draw(box, box, round(8 * k))),
         string.format("{\\an5\\pos(%d,%d)\\fnMaterialIconsRound-Regular\\fs%d\\bord0\\shad0\\4a&HFF&\\1c&H%s&}pause",
-            x + pad + round(box / 2), y + pad + round(box / 2), round(22 * k), C.accent),
+            x + pad + round(box / 2), y + pad + round(box / 2), round(15 * s), C.accent),
         -- set_osd_ass does not take osd-font, so name it, or the label falls back to a sans face
         string.format("{\\an4\\pos(%d,%d)\\fn%s\\fs%d\\b1\\bord0\\shad0\\4a&HFF&\\1c&H%s&}%s",
             x + pad + box + gap, y + round(ch / 2), mp.get_property("osd-font", "sans-serif"), fs, C.text, TITLE),

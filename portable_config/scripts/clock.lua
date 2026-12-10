@@ -29,6 +29,11 @@ local function round(x)
     return math.floor(x + 0.5)
 end
 
+-- the Counter cut holds digits only, so ':' and '-' come from Allo Moonlight
+local function counter_digits(s)
+    return (s:gsub("%d+", "{\\fnAllo Moonlight Counter}%0{\\fnAllo Moonlight}"))
+end
+
 local function rrect_draw(w, h, r)
     r = math.min(r, w / 2, h / 2)
     local k = r * 0.4477
@@ -91,11 +96,12 @@ local function draw()
     if top_bar_shown(s) then
         return hide()
     end
-    -- Inter at 16 px, the Jellyfin pill's face; the bold clock beside the regular time left.
-    local fs = round(16 * s)
-    local clock_tags = string.format("\\fnInter\\fs%d\\b1", fs)
-    local left_tags = string.format("\\fnInter\\fs%d\\b0", fs)
-    local clock, left = os.date("%H:%M"), time_left()
+    -- Allo at 15 px with equal-width Counter digits, so the pill keeps one width; the bold clock beside the regular time left.
+    local fs = round(15 * s)
+    local clock_tags = string.format("\\fnAllo Moonlight\\fs%d\\b1", fs)
+    local left_tags = string.format("\\fnAllo Moonlight\\fs%d\\b0", fs)
+    local clock, left = counter_digits(os.date("%H:%M")), time_left()
+    left = left and counter_digits(left)
     local pad, inset, gap, left_pad = round(9 * s), round(3 * s), round(6 * s), round(8 * s)
     local clock_w = text_width(clock_tags, clock, w, h)
     local left_w = left and round(text_width(left_tags, left, w, h) + 2 * left_pad) or 0

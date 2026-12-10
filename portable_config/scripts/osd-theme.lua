@@ -4,7 +4,7 @@
 -- For `af toggle @name:...`, `say-filter "<label>" "<name>" "<detail>"` reads the
 -- state back off the filter chain instead.
 --
--- Drawn as the Moonlight toast: a surface-1 card with a hairline and a soft shadow,
+-- Drawn as the Moonlight toast: a surface-2 card with a hairline and a soft shadow,
 -- a square icon tinted 15 % with the accent, a bold title and a muted detail line.
 
 local function ease_out(t)
@@ -12,7 +12,7 @@ local function ease_out(t)
 end
 
 -- The entrance: drops 16 px (at 1080) from above while it fades in, as if from the top bar.
-local ENTER_SECONDS = 0.3
+local ENTER_SECONDS = 0.25
 local ENTER_DROP = 16
 
 local function bgr(hex)
@@ -22,8 +22,8 @@ end
 -- Moonlight tokens, turned into the BBGGRR order ASS wants.
 local C = {}
 for name, rgb in pairs({
-    card = "141726", -- surface-1
-    hairline = "242839", -- border over surface-1
+    card = "1C2033", -- surface-2
+    hairline = "2B3045", -- border over surface-2
     title = "EEEEFA", -- on-surface
     value = "A2B0EA", -- primary-70
     detail = "9BA3C4", -- muted
@@ -121,7 +121,7 @@ local function draw(label, state, detail, angle, t)
     local a = {}
     -- shadow, then the card with its hairline
     a[#a + 1] = string.format("{\\an7\\pos(%d,%d)\\bord0\\shad0\\4a&HFF&\\blur%d\\1c&H000000&\\1a&H%s&\\p1}%s{\\p0}",
-        x, y + round(8 * s), round(14 * s), A("60"), rrect_draw(cw, ch, round(12 * s)))
+        x, y + round(12 * s), round(16 * s), A("55"), rrect_draw(cw, ch, round(12 * s)))
     a[#a + 1] = string.format("{\\an7\\pos(%d,%d)\\bord%d\\shad0\\4a&HFF&\\3c&H%s&\\1c&H%s&\\alpha&H%s&\\4a&HFF&\\p1}%s{\\p0}",
         x, y, math.max(1, round(s)), C.hairline, C.card, A("00"), rrect_draw(cw, ch, round(12 * s)))
     -- icon square: the accent at 15 %, 8 px corners
@@ -129,7 +129,7 @@ local function draw(label, state, detail, angle, t)
     a[#a + 1] = string.format("{\\an7\\pos(%d,%d)\\bord0\\shad0\\4a&HFF&\\1c&H%s&\\1a&H%s&\\p1}%s{\\p0}",
         ix, iy, C.accent, A("D9"), rrect_draw(icon_box, icon_box, round(8 * s)))
     a[#a + 1] = string.format("{\\an5\\pos(%d,%d)\\fnMaterialIconsRound-Regular\\fs%d\\bord0\\shad0\\4a&HFF&\\1c&H%s&\\alpha&H%s&\\4a&HFF&\\frz%d}%s",
-        ix + round(icon_box / 2), iy + round(icon_box / 2), round(22 * k), C.accent, A("00"), angle or 0, icon)
+        ix + round(icon_box / 2), iy + round(icon_box / 2), round(20 * k), C.accent, A("00"), angle or 0, icon)
     -- title and value, then the detail
     local tx = ix + icon_box + gap
     local title = string.format("{\\1c&H%s&}%s", C.title, esc(label))

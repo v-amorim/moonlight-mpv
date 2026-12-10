@@ -213,16 +213,17 @@ for name, rgb in pairs({
 	edge = "0D0E17", -- #0D0E17  keycap bottom edge
 	hover_bg = "2F3654", -- #2F3654  hovered key fill
 	hover_brd = "7386D0", -- #7386D0  hovered key border
+	hover_text = "A2B0EA", -- #A2B0EA  primary-70, text on the hovered surface-4 fill
 	match_bg = "2F3654", -- #2F3654  search-matched key fill
 	match_brd = "7386D0", -- #7386D0  search-matched key border + search box border, the selected outline
 	match_hl = "A2B0EA", -- #A2B0EA  the typed characters inside a description, the query and the match count
 	text = "EEEEFA", -- #EEEEFA  key labels + info panel text
 	text_dim = "9BA3C4", -- #9BA3C4  unbound key labels + "No bindings" text
-	panel_bg = "141726", -- #141726  info panel background
-	panel_brd = "242839", -- #242839  info panel hairline
+	panel_bg = "1C2033", -- #1C2033  info panel background
+	panel_brd = "2B3045", -- #2B3045  info panel hairline
 	accent = "7386D0", -- #7386D0  binding combos + layout button + cursor dot
 	header = "EEEEFA", -- #EEEEFA  info panel title (key name)
-	sep = "242839", -- #242839  separator line between bindings
+	sep = "2B3045", -- #2B3045  separator line between bindings
 }) do
 	C[name] = to_ass(rgb)
 end
@@ -998,7 +999,7 @@ local function render()
 	if load_error or #KEYS == 0 then
 		local msg = load_error or "no keys in layout '" .. layout_name .. "'"
 		overlay.data = string.format(
-			"{\\an7\\pos(0,0)\\bord0\\shad0\\4a&HFF&\\1c&H%s&\\1a&H70&\\p1}%s{\\p0}\\n"
+			"{\\an7\\pos(0,0)\\bord0\\shad0\\4a&HFF&\\1c&H%s&\\1a&HA6&\\p1}%s{\\p0}\\n"
 				.. "{\\an5\\pos(%d,%d)\\fs%d\\bord2\\shad0\\4a&HFF&\\3c&H170E0D&\\1c&H%s&}keybind-visualizer: %s",
 			C.dim,
 			rect_draw(round(g.sw), round(g.sh)),
@@ -1016,7 +1017,7 @@ local function render()
 
 	-- full screen dim
 	a[#a + 1] = string.format(
-		"{\\an7\\pos(0,0)\\bord0\\shad0\\4a&HFF&\\1c&H%s&\\1a&H70&\\p1}%s{\\p0}",
+		"{\\an7\\pos(0,0)\\bord0\\shad0\\4a&HFF&\\1c&H%s&\\1a&HA6&\\p1}%s{\\p0}",
 		C.dim,
 		rect_draw(round(g.sw), round(g.sh))
 	)
@@ -1190,14 +1191,14 @@ local function render()
 		round(by),
 		over_btn and C.hover_brd or C.bind_brd,
 		over_btn and C.hover_bg or C.bind_bg,
-		rrect_draw(round(bw), round(bh), 5)
+		rrect_draw(round(bw), round(bh), 4)
 	)
 	a[#a + 1] = string.format(
 		"{\\an4\\pos(%d,%d)\\fs%d\\bord0\\shad0\\4a&HFF&\\1c&H%s&}%s",
 		round(bx + g.ku * 0.3),
 		round(by + bh / 2),
 		bfs,
-		over_btn and C.accent or C.text,
+		over_btn and C.hover_text or C.text,
 		esc(lay_label)
 	)
 

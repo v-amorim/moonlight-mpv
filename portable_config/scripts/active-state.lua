@@ -32,13 +32,13 @@ end
 local C = {}
 for name, rgb in pairs({
 	bg = "0D0E17", -- #0D0E17  full-screen dim behind the panel
-	panel = "141726", -- #141726  panel background
-	border = "242839", -- #242839  panel hairline
+	panel = "1C2033", -- #1C2033  panel background
+	border = "2B3045", -- #2B3045  panel hairline
 	text = "EEEEFA", -- #EEEEFA  row text + "Active state" header
 	dim = "9BA3C4", -- #9BA3C4  dimmed text (group headings + footer hint)
 	value = "A2B0EA", -- #A2B0EA  the current value column, primary-70
 	accent = "7386D0", -- #7386D0  cursor dot
-	hover_bg = "1C2033", -- #1C2033  hovered row background
+	hover_bg = "252A42", -- #252A42  hovered row background
 	key = "252A42", -- #252A42  keycap in the key hints
 	edge = "0D0E17", -- #0D0E17  keycap bottom edge
 }) do

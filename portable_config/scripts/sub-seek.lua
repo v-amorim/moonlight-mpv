@@ -48,15 +48,15 @@ end
 local C = {}
 for name, rgb in pairs({
 	bg = "0D0E17", -- #0D0E17  full-screen dim behind the list
-	panel = "141726", -- #141726  list panel background
-	border = "242839", -- #242839  list panel hairline
+	panel = "1C2033", -- #1C2033  list panel background
+	border = "2B3045", -- #2B3045  list panel hairline
 	text = "EEEEFA", -- #EEEEFA  row text + "Subtitles" header
 	dim = "9BA3C4", -- #9BA3C4  dimmed text (line count + footer hint)
 	time = "9BA3C4", -- #9BA3C4  timestamp column, muted meta
 	cur = "A2B0EA", -- #A2B0EA  current line (under the playhead), primary-70
-	sel_bg = "252A42", -- #252A42  selected row background
-	hover_bg = "1C2033", -- #1C2033  hovered row background
-	scroll_trk = "1C2033", -- #1C2033  scrollbar track
+	sel_bg = "2F3654", -- #2F3654  selected row background
+	hover_bg = "252A42", -- #252A42  hovered row background
+	scroll_trk = "252A42", -- #252A42  scrollbar track
 	scroll_thb = "2F3654", -- #2F3654  scrollbar thumb
 	placeholder = "7E86A4", -- #7E86A4  search field placeholder, on bg
 	key = "252A42", -- #252A42  keycap in the key hints
