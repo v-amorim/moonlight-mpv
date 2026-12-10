@@ -61,6 +61,8 @@ local function draw()
     local cw, ch = round(pad + box + gap + #TITLE * fs * 0.6 + pad), round(box + 2 * pad)
     -- below uosc's top bar while it shows, as the toast does; the patched bar publishes its bottom edge
     local bar = mp.get_property_native("user-data/moonlight/top_bar_bottom") or 0
+    -- and below clock.lua's pill, which shares the corner in fullscreen
+    bar = math.max(bar, mp.get_property_native("user-data/moonlight/clock_bottom") or 0)
     local x, y = dim.w - cw - round(24 * s), math.max(round(24 * s), bar + round(8 * s))
     mp.set_osd_ass(dim.w, dim.h, table.concat({
         string.format("{\\an7\\pos(%d,%d)\\bord0\\shad0\\4a&HFF&\\blur%d\\1c&H000000&\\1a&H60&\\p1}%s{\\p0}",
@@ -102,8 +104,10 @@ mp.observe_property("osd-dimensions", "native", function()
     end
 end)
 
-mp.observe_property("user-data/moonlight/top_bar_bottom", "native", function()
-    if shown then
-        draw()
-    end
-end)
+for _, prop in ipairs({ "user-data/moonlight/top_bar_bottom", "user-data/moonlight/clock_bottom" }) do
+    mp.observe_property(prop, "native", function()
+        if shown then
+            draw()
+        end
+    end)
+end

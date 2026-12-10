@@ -1,0 +1,31 @@
+--- a/portable_config/scripts/uosc/elements/Timeline.lua
++++ b/portable_config/scripts/uosc/elements/Timeline.lua
+@@ -1,4 +1,14 @@
+ local Element = require('elements/Element')
++
++-- Local patch: whether the thin progress bar is up, so clock.lua can show beside it.
++-- Published as the toggle's target, not the tween's size, so the clock switches at once.
++local published_progress
++local function publish_progress(shown)
++	if shown == published_progress then return end
++	published_progress = shown
++	mp.set_property_native('user-data/moonlight/progress_shown', shown)
++end
+ 
+ ---@class Timeline : Element
+ local Timeline = class(Element)
+@@ -78,10 +88,14 @@
+ 		or (options.progress == 'fullscreen' and state.fullormaxed)
+ 		or (options.progress == 'windowed' and not state.fullormaxed)
+ 	self.progress_size = show and options.progress_size or 0
++	publish_progress(self.progress_size > 0)
+ end
+ 
+ function Timeline:toggle_progress()
+ 	local current = self.progress_size
+-	self:tween_property('progress_size', current, current > 0 and 0 or options.progress_size)
++	local target = current > 0 and 0 or options.progress_size
++	self:tween_property('progress_size', current, target)
++	publish_progress(target > 0)
+ 	request_render()
+ end

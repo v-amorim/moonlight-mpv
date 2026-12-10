@@ -14,6 +14,8 @@ local opt = {
 		"preview$",
 		"^pv$",
 		"yokoku",
+		"copyright",
+		"previously",
 	},
 }
 
